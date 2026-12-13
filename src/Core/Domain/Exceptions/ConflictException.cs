@@ -1,7 +1,7 @@
 namespace Domain.Exceptions;
 
 /// <summary>
-/// Thrown when an entity not found.
+/// Thrown when an operation conflicts with existing data.
 /// </summary>
-/// <param name="message">The message of the exception.</param>
+/// <param name="message">The exception message.</param>
 public abstract class ConflictException(string message) : Exception(message);
