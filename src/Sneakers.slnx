@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Core/Application/Application.csproj" />
+  <Project Path="Core/Domain/Domain.csproj" />
+</Solution>
