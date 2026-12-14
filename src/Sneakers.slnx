@@ -4,4 +4,5 @@
   <Project Path="Infrastructure/Persistence/Persistence.csproj" />
   <Project Path="Infrastructure/CacheService/CacheService.csproj" />
   <Project Path="Presentation/WebApi/WebApi.csproj" />
+  <Project Path="Presentation/Contracts/Contracts.csproj" />
 </Solution>

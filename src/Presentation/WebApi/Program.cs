@@ -1,13 +1,21 @@
-using Application;
-using CacheService;
-using Persistence;
+using Scalar.AspNetCore;
+using WebApi.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddApplicationService();
-builder.Services.AddPersistenceService(builder.Configuration);
-builder.Services.AddCacheService(builder.Configuration);
+builder.Services.AddServices(builder.Configuration);
+builder.Services.AddOpenApi();
+builder.Services.AddMiddlewares();
 
 var app = builder.Build();
+
+app.MapEndpoints();
+app.UseExceptionHandler();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference("/scalar");
+}
 
 app.Run();

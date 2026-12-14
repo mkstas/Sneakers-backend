@@ -1,0 +1,41 @@
+using Application;
+using CacheService;
+using Persistence;
+using WebApi.Middlewares;
+
+namespace WebApi.Extensions;
+
+/// <summary>
+/// Provides extension methods for the builder service collection
+/// </summary>
+internal static class BuilderExtensions
+{
+    /// <summary>
+    /// Configures services via configuration.
+    /// </summary>
+    /// <param name="services">The service collection to add services to.</param>
+    /// <param name="configuration">The builder configuration.</param>
+    /// <returns>The same <see cref="IServiceCollection"/> instance.</returns>
+    public static IServiceCollection AddServices(
+        this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddApplicationService();
+        services.AddPersistenceService(configuration);
+        services.AddCacheService(configuration);
+
+        return services;
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="services"></param>
+    /// <returns></returns>
+    public static IServiceCollection AddMiddlewares(this IServiceCollection services)
+    {
+        services.AddExceptionHandler<GlobalExceptionHandler>();
+        services.AddProblemDetails();
+
+        return services;
+    }
+}
