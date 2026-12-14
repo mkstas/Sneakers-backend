@@ -18,5 +18,21 @@ services:
       start_period: 5s
     restart: unless-stopped
 
+  sneakers_redis:
+    image: redis:alpine3.22
+    container_name: sneakers_redis
+    volumes:
+      - redis_data:/data
+    ports:
+      - "${REDIS_PORT}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
 volumes:
   postgres_data:
+  redis_data:

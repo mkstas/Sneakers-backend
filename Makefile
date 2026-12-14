@@ -12,7 +12,7 @@ psql:
 	@docker compose exec sneakers_postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
 
 redis:
-	@docker compose exec -it redis redis-cli
+	@docker compose exec -it sneakers_redis redis-cli
 
 app-up:
 	@docker compose up -d
