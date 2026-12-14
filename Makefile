@@ -3,13 +3,16 @@ include .env
 export
 endif
 
-.PHONY: ps psql app-up app-down app-clean
+.PHONY: ps psql redis app-up app-down app-clean db-migrate db-update
 
 ps:
 	@docker compose ps
 
 psql:
 	@docker compose exec sneakers_postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
+
+redis:
+	@docker compose exec -it redis redis-cli
 
 app-up:
 	@docker compose up -d

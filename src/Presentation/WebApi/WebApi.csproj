@@ -2,5 +2,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Application\Application.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Persistence\Persistence.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\CacheService\CacheService.csproj" />
   </ItemGroup>
 </Project>
