@@ -19,3 +19,9 @@ app-down:
 
 app-clean:
 	@docker compose down -v
+
+db-migrate:
+	@dotnet-ef migrations add $(name) -p src/Infrastructure/Persistence -s src/Presentation/WebApi
+
+db-update:
+	@dotnet-ef database update -p src/Infrastructure/Persistence -s src/Presentation/WebApi
