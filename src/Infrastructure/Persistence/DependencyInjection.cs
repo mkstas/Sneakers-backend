@@ -1,7 +1,9 @@
 using Application.Abstractions;
+using Application.Abstractions.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Persistence.Repositories;
 
 namespace Persistence;
 
@@ -29,6 +31,8 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<PersistenceContext>());
+
+        services.AddScoped<IProductRepository, ProductRepository>();
 
         return services;
     }
