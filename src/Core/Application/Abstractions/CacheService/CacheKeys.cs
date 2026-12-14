@@ -6,4 +6,5 @@ namespace Application.Abstractions.CacheService;
 internal sealed class CacheKeys
 {
     public const string ProductsAll = "products:all";
+    public static string ProductById(Guid productId) => $"products:by-id:{productId}";
 }
