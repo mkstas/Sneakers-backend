@@ -7,7 +7,7 @@ using WebApi.Abstractions;
 namespace WebApi.Endpoints.Products;
 
 /// <summary>
-///
+/// Endpoint to get the specified product.
 /// </summary>
 internal sealed class GetByIdEndpoint : IEndpoint
 {

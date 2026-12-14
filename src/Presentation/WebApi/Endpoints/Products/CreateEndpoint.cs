@@ -8,7 +8,7 @@ using WebApi.Mappers;
 namespace WebApi.Endpoints.Products;
 
 /// <summary>
-///
+/// Endpoint to create a product.
 /// </summary>
 internal sealed class CreateEndpoint : IEndpoint
 {
