@@ -1,5 +1,6 @@
 using Application.Abstractions;
 using Domain.Entities;
+using Domain.Entities.Product;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence;
@@ -10,6 +11,11 @@ namespace Persistence;
 /// <param name="options">The options to configure the database context.</param>
 internal sealed class PersistenceContext(DbContextOptions<PersistenceContext> options) : DbContext(options), IUnitOfWork
 {
+    /// <summary>
+    /// The set of products.
+    /// </summary>
+    public DbSet<Product> Products { get; init; }
+
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
