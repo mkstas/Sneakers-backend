@@ -11,4 +11,4 @@ namespace Application.UseCases.Products.Commands.Create;
 public sealed record CreateCommand(
     string Name,
     decimal Price,
-    string ImageUrl) : IRequest<ProductResponse>;
+    string? ImageUrl) : IRequest<ProductResponse>;

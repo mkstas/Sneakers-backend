@@ -1,5 +1,8 @@
+using DotNetEnv;
 using Scalar.AspNetCore;
 using WebApi.Extensions;
+
+Env.TraversePath().Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
