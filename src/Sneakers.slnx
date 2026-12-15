@@ -1,9 +1,8 @@
 <Solution>
   <Project Path="Core/Application/Application.csproj" />
   <Project Path="Core/Domain/Domain.csproj" />
-  <Project Path="Infrastructure/CacheService/CacheService.csproj" />
   <Project Path="Infrastructure/Persistence/Persistence.csproj" />
-  <Project Path="Infrastructure/StorageService/StorageService.csproj" />
+  <Project Path="Infrastructure/CacheService/CacheService.csproj" />
   <Project Path="Presentation/WebApi/WebApi.csproj" />
   <Project Path="Presentation/Contracts/Contracts.csproj" />
 </Solution>
