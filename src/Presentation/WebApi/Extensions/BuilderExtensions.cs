@@ -27,10 +27,10 @@ internal static class BuilderExtensions
     }
 
     /// <summary>
-    ///
+    /// Configures middlewares.
     /// </summary>
-    /// <param name="services"></param>
-    /// <returns></returns>
+    /// <param name="services">The service collection to add middlewares to.</param>
+    /// <returns>The same <see cref="IServiceCollection"/> instance.</returns>
     public static IServiceCollection AddMiddlewares(this IServiceCollection services)
     {
         services.AddExceptionHandler<GlobalExceptionHandler>();
