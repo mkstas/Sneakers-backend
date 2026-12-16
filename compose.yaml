@@ -1,15 +1,17 @@
 services:
-  sneakers_postgres:
-    image: postgres:18.6-alpine3.24
-    container_name: sneakers_postgres
+  postgres:
+    build:
+      context: ./docker/postgres
+    image: ${DOCKERHUB_NAMESPACE}/sneakers-postgres:${IMAGE_TAG}
+    container_name: sneakers-postgres
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=${POSTGRES_DB}
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - postgres-data:/var/lib/postgresql
     ports:
-      - "${POSTGRES_PORT}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
@@ -18,13 +20,15 @@ services:
       start_period: 5s
     restart: unless-stopped
 
-  sneakers_redis:
-    image: redis:alpine3.22
-    container_name: sneakers_redis
+  redis:
+    build:
+      context: ./docker/redis
+    image: ${DOCKERHUB_NAMESPACE}/sneakers-redis:${IMAGE_TAG}
+    container_name: sneakers-redis
     volumes:
-      - redis_data:/data
+      - redis-data:/data
     ports:
-      - "${REDIS_PORT}:6379"
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -33,6 +37,46 @@ services:
       start_period: 5s
     restart: unless-stopped
 
+  webapi:
+    build:
+      context: .
+      dockerfile: docker/webapi/Dockerfile
+    image: ${DOCKERHUB_NAMESPACE}/sneakers-webapi:${IMAGE_TAG}
+    container_name: sneakers-webapi
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Production}
+      - ASPNETCORE_HTTP_PORTS=${ASPNETCORE_HTTP_PORTS:-8080}
+      - ConnectionStrings__PostgreSQL=Host=postgres;Port=${POSTGRES_PORT};Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};
+      - ConnectionStrings__Redis=redis:${REDIS_PORT}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    expose:
+      - "${ASPNETCORE_HTTP_PORTS}"
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./docker/nginx
+    image: ${DOCKERHUB_NAMESPACE}/sneakers-nginx:${IMAGE_TAG}
+    container_name: sneakers-nginx
+    volumes:
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
+    ports:
+      - "127.0.0.1:${NGINX_PORT:-8080}:80"
+    depends_on:
+      webapi:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/health"]
+      interval: 5s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
 volumes:
-  postgres_data:
-  redis_data:
+  postgres-data:
+  redis-data:
