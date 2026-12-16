@@ -48,6 +48,8 @@ services:
       - ASPNETCORE_HTTP_PORTS=${ASPNETCORE_HTTP_PORTS:-8080}
       - ConnectionStrings__PostgreSQL=Host=postgres;Port=${POSTGRES_PORT};Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};
       - ConnectionStrings__Redis=redis:${REDIS_PORT}
+      - AllowedOrigins__0=${AllowedOrigins__0}
+      - AllowedOrigins__1=${AllowedOrigins__1}
     depends_on:
       postgres:
         condition: service_healthy
