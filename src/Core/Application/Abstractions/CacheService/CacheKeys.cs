@@ -6,5 +6,11 @@ namespace Application.Abstractions.CacheService;
 internal sealed class CacheKeys
 {
     public const string ProductsAll = "products:all";
+
+    /// <summary>
+    /// Builds a cache key for a product by its identifier.
+    /// </summary>
+    /// <param name="productId">The product identifier.</param>
+    /// <returns>The cache key for the specified product.</returns>
     public static string ProductById(Guid productId) => $"products:by-id:{productId}";
 }

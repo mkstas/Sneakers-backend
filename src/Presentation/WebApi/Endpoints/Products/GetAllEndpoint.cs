@@ -7,7 +7,7 @@ using WebApi.Abstractions;
 namespace WebApi.Endpoints.Products;
 
 /// <summary>
-/// Endpoint to list of products.
+/// Endpoint to get all products.
 /// </summary>
 internal sealed class GetAllEndpoint : IEndpoint
 {

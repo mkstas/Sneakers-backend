@@ -1,7 +1,7 @@
 namespace Contracts.Products;
 
 /// <summary>
-/// Request to create product.
+/// Request to create a product.
 /// </summary>
 /// <param name="Name">The product name.</param>
 /// <param name="Price">The product price.</param>

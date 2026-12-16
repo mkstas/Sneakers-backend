@@ -3,7 +3,7 @@ using Mediator;
 namespace Application.UseCases.Products.Commands.Create;
 
 /// <summary>
-/// The command to create product.
+/// Command to create a product.
 /// </summary>
 /// <param name="Name">The product name.</param>
 /// <param name="Price">The product price.</param>

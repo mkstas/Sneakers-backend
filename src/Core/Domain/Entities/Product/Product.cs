@@ -16,7 +16,7 @@ public sealed class Product(string name, decimal price, string? imageUrl = null)
     public decimal Price { get; private set; } = price;
 
     /// <summary>
-    /// The image URL of the dish.
+    /// The image URL of the product.
     /// </summary>
     public string? ImageUrl { get; private set; } = imageUrl;
 }
