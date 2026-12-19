@@ -14,7 +14,7 @@ internal sealed class GetByIdEndpoint : IEndpoint
     /// <inheritdoc />
     public void MapEndpoint(IEndpointRouteBuilder builder)
     {
-        builder.MapGet("products/{productId:guid}",
+        builder.MapGet("products/{productId}",
             async (Guid productId, ISender sender, CancellationToken cancellationToken) =>
             {
                 var query = new GetByIdQuery(productId);
