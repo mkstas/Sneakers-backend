@@ -1,6 +1,6 @@
 using Application.UseCases.Products;
 using Contracts.Products;
-using Domain.Entities.Product;
+using Domain.Entities.Products;
 using Mediator;
 using WebApi.Abstractions;
 using WebApi.Mappers;

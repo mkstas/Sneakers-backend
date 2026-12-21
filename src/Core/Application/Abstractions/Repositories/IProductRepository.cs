@@ -1,4 +1,4 @@
-using Domain.Entities.Product;
+using Domain.Entities.Products;
 
 namespace Application.Abstractions.Repositories;
 

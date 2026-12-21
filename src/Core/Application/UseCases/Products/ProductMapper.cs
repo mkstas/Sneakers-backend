@@ -1,5 +1,5 @@
 using Application.UseCases.Products.Commands.Create;
-using Domain.Entities.Product;
+using Domain.Entities.Products;
 
 namespace Application.UseCases.Products;
 
