@@ -1,6 +1,7 @@
 using Application;
 using CacheService;
 using Persistence;
+using SecurityService;
 using WebApi.Middlewares;
 
 namespace WebApi.Extensions;
@@ -20,8 +21,9 @@ internal static class BuilderExtensions
         this IServiceCollection services, IConfiguration configuration)
     {
         services.AddApplicationService();
-        services.AddPersistenceService(configuration);
         services.AddCacheService(configuration);
+        services.AddPersistenceService(configuration);
+        services.AddSecurityService(configuration);
 
         return services;
     }
