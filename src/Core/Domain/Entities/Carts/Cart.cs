@@ -1,19 +1,14 @@
-using Domain.Entities.CartsItem;
+using Domain.Entities.Products;
 
 namespace Domain.Entities.Carts;
 
 /// <summary>
 /// Represents a user shopping cart.
 /// </summary>
-public sealed class Cart(string token) : EntityBase
+public sealed class Cart : EntityBase
 {
     /// <summary>
-    /// Anonymous cart token.
+    /// The collection of prtoduct ids in the shopping cart.
     /// </summary>
-    public string Token { get; init; } = token;
-
-    /// <summary>
-    /// The collection of items in the shopping cart.
-    /// </summary>
-    public ICollection<CartItem> CartItems { get; private set; } = new HashSet<CartItem>();
+    public IReadOnlyList<Product> Items { get; private set; } = [];
 }

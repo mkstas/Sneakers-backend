@@ -1,24 +1,26 @@
 using Application.Abstractions.CacheService;
-using Domain.Entities.Carts;
+using Application.Abstractions.SecurityService;
 using Mediator;
 
 namespace Application.UseCases.Carts.Commands.Create;
 
+/// <summary>
+/// Handles <see cref="CreateCommand"/> and returns a <see cref="CreateCartResponse"/>.
+/// </summary>
 internal sealed class CreateHandler(
-    ICacheService cacheService) : IRequestHandler<CreateCommand, CartResponse>
+    ICacheService cacheService,
+    ITokenGenerator tokenGenerator) : IRequestHandler<CreateCommand, CreateCartResponse>
 {
-    public async ValueTask<CartResponse> Handle(CreateCommand command, CancellationToken cancellationToken)
+    /// <inheritdoc />
+    public async ValueTask<CreateCartResponse> Handle(CreateCommand command, CancellationToken cancellationToken)
     {
-        if (command.Token is not null)
-        {
-            var storedCart = await cacheService.GetAsync<CartResponse>(CacheKeys.CartByToken(command.Token));
+        var token = tokenGenerator.GenerateToken();
+        var hashedToken = tokenGenerator.ComputeTokenHash(token);
+        var cart = command.ToCreateCart();
+        var response = cart.ToCreateCartResponse(token);
 
-            if (storedCart is not null)
-                return storedCart;
-        }
+        await cacheService.SetAsync(CacheKeys.CartByToken(hashedToken), response.Cart, TimeSpan.FromDays(7));
 
-        var cart = new Cart("asdasd");
-
-        return cart.ToCartResponse();
+        return response;
     }
 }
