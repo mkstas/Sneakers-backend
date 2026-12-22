@@ -50,6 +50,7 @@ services:
       - ConnectionStrings__Redis=redis:${REDIS_PORT}
       - AllowedOrigins__0=${AllowedOrigins__0}
       - AllowedOrigins__1=${AllowedOrigins__1}
+      - SecurityOptions__Pepper=${SecurityOptions__Pepper}
     depends_on:
       postgres:
         condition: service_healthy
