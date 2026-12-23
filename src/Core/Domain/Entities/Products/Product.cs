@@ -1,4 +1,4 @@
-namespace Domain.Entities.Product;
+namespace Domain.Entities.Products;
 
 /// <summary>
 /// Represents a product within the system.

@@ -1,4 +1,4 @@
-using Domain.Entities.Product;
+using Domain.Entities.Products;
 using Mediator;
 
 namespace Application.UseCases.Products.Queries.GetById;

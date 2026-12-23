@@ -1,6 +1,6 @@
 using Application.UseCases.Products;
 using Application.UseCases.Products.Queries.GetById;
-using Domain.Entities.Product;
+using Domain.Entities.Products;
 using Mediator;
 using WebApi.Abstractions;
 

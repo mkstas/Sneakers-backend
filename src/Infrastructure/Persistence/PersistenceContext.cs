@@ -1,6 +1,6 @@
 using Application.Abstractions;
 using Domain.Entities;
-using Domain.Entities.Product;
+using Domain.Entities.Products;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence;
