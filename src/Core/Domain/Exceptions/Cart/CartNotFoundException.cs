@@ -5,4 +5,4 @@ namespace Domain.Exceptions.Cart;
 /// </summary>
 /// <param name="token">The anonymous cart token.</param>
 public sealed class CartNotFoundException(string token)
-    : ConflictException($"Cart with token: {token} not found.");
+    : NotFoundException($"Cart with token: {token} not found.");
