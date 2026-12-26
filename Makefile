@@ -3,7 +3,7 @@ include .env
 export
 endif
 
-.PHONY: ps psql redis app-up app-down app-clean db-migrate db-update
+.PHONY: ps psql redis app-up app-down app-clean db-migrate db-update db-seed
 
 ps:
 	@docker compose ps
@@ -31,3 +31,6 @@ db-migrate:
 
 db-update:
 	@dotnet-ef database update -p src/Infrastructure/Persistence -s src/Presentation/WebApi
+
+db-seed:
+	@docker compose exec -T postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB) < docker/postgres/scripts/seed.sql
