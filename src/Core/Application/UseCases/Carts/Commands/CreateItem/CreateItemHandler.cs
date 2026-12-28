@@ -41,7 +41,7 @@ internal sealed class CreateItemHandler(
             Items = [.. storedCart.Items, cartItem]
         };
 
-        await cacheService.SetAsync(CacheKeys.CartByToken(hashedToken), updatedCart);
+        await cacheService.SetAsync(CacheKeys.CartByToken(hashedToken), updatedCart, TimeSpan.FromDays(7));
 
         return cartItem;
     }
