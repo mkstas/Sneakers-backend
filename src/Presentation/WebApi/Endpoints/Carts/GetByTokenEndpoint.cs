@@ -13,7 +13,7 @@ internal sealed class GetByTokenEndpoint : IEndpoint
     /// <inheritdoc />
     public void MapEndpoint(IEndpointRouteBuilder builder)
     {
-        builder.MapGet("cart",
+        builder.MapGet("carts",
             async (
                 ISender sender,
                 HttpContext httpContext,

@@ -15,7 +15,7 @@ internal sealed class CreateItemEndpoint : IEndpoint
     /// <inheritdoc />
     public void MapEndpoint(IEndpointRouteBuilder builder)
     {
-        builder.MapPost("cart/items",
+        builder.MapPost("carts/items",
             async (
                 CreateItemRequest request,
                 ISender sender,
