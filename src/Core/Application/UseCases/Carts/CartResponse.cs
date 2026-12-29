@@ -30,3 +30,13 @@ public sealed record CartItemResponse(
     string Name,
     decimal Price,
     string? ImageUrl);
+
+/// <summary>
+/// Represents a remove cart response.
+/// </summary>
+public sealed record RemoveCartResponse();
+
+/// <summary>
+/// Represents a remove cart item response.
+/// </summary>
+public sealed record RemoveCartItemResponse();
