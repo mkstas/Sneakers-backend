@@ -23,7 +23,7 @@ internal sealed class GetAllHandler(
             .Select(p => p.ToProductResponse())
             .ToList();
 
-        await cacheService.SetAsync(CacheKeys.ProductsAll, products);
+        await cacheService.SetAsync(CacheKeys.ProductsAll, products, TimeSpan.FromDays(14));
 
         return products;
     }

@@ -29,7 +29,7 @@ internal sealed class RemoveItemHandler(
             Items = [.. storedCart.Items.Where(i => i.Id != command.ProductId)]
         };
 
-        await cacheService.SetAsync(CacheKeys.CartByToken(hashedToken), updatedCart);
+        await cacheService.SetAsync(CacheKeys.CartByToken(hashedToken), updatedCart, TimeSpan.FromDays(7));
 
         return new RemoveCartItemResponse();
     }
