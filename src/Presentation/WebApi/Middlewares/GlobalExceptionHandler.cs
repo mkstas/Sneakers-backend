@@ -28,6 +28,7 @@ internal sealed class GlobalExceptionHandler : IExceptionHandler
                 StatusCodes.Status400BadRequest,
                 [.. ex.Errors.Select(e => new { field = e.PropertyName, message = e.ErrorMessage })]),
 
+            BadRequestException ex => new ErrorResponse(StatusCodes.Status400BadRequest, [ex.Message]),
             NotFoundException ex => new ErrorResponse(StatusCodes.Status404NotFound, [ex.Message]),
             ConflictException ex => new ErrorResponse(StatusCodes.Status409Conflict, [ex.Message]),
             BadHttpRequestException => new ErrorResponse(StatusCodes.Status400BadRequest, ["Invalid request format."]),
