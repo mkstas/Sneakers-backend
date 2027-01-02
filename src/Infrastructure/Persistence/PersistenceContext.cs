@@ -1,5 +1,6 @@
 using Application.Abstractions;
 using Domain.Entities;
+using Domain.Entities.Orders;
 using Domain.Entities.Products;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,6 +16,11 @@ internal sealed class PersistenceContext(DbContextOptions<PersistenceContext> op
     /// The set of products.
     /// </summary>
     public DbSet<Product> Products { get; init; }
+
+    /// <summary>
+    /// The set of orders.
+    /// </summary>
+    public DbSet<Order> Orders { get; init; }
 
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
